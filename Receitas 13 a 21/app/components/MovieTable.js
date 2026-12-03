@@ -3,11 +3,13 @@ import Link from 'next/link'
 export default function MovieTable({ resultado }) {
   if (!resultado) return null
   if (resultado.erro) return <p role="alert">{resultado.erro}</p>
-  if (resultado.filmes.length === 0) return <p>Nenhum filme encontrado.</p>
+  if (resultado.filmes.length === 0) {
+    return <p>{resultado.demonstracao ? 'Nenhum filme no catálogo de demonstração.' : 'Nenhum filme encontrado.'}</p>
+  }
 
   return (
     <table className="movie-table">
-      <caption>Resultados da pesquisa</caption>
+      <caption>{resultado.demonstracao ? 'Resultados do catálogo de demonstração' : 'Resultados da pesquisa'}</caption>
       <thead>
         <tr>
           <th scope="col">Título</th>
