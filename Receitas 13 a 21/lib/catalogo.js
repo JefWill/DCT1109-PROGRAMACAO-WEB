@@ -23,3 +23,7 @@ export function buscarNoCatalogo(titulo) {
     'SELECT imdbID, Title, Year FROM filmes WHERE instr(lower(Title), lower(?)) > 0 ORDER BY Title',
   ).all(titulo)
 }
+
+export function filmeDoCatalogo(id) {
+  return banco.prepare('SELECT * FROM filmes WHERE imdbID = ?').get(id)
+}
