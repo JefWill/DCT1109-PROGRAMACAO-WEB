@@ -8,7 +8,10 @@ function MovieForm({ pesquisar, pesquisando }) {
   const [titulo, setTitulo] = useState('')
 
   return (
-    <form className="movie-form" onSubmit={(evento) => evento.preventDefault()}>
+    <form className="movie-form" onSubmit={(evento) => {
+      evento.preventDefault()
+      pesquisar(evento.currentTarget)
+    }}>
       <label>
         Título
         <input
@@ -23,7 +26,7 @@ function MovieForm({ pesquisar, pesquisando }) {
         Chave de teste da OMDb
         <input name="chave" type="password" autoComplete="off" required />
       </label>
-      <button type="button" disabled={pesquisando} onClick={(evento) => pesquisar(evento.currentTarget.form)}>
+      <button type="submit" disabled={pesquisando}>
         {pesquisando ? 'Pesquisando…' : 'Pesquisar'}
       </button>
     </form>
@@ -35,7 +38,6 @@ export default function Home() {
   const [pesquisando, setPesquisando] = useState(false)
 
   async function pesquisar(formulario) {
-    if (!formulario.reportValidity()) return
     const dados = new FormData(formulario)
     const chave = dados.get('chave').trim()
     const titulo = dados.get('titulo').trim()
