@@ -1,4 +1,4 @@
-import { Descricao } from './componentes'
+import { Aviso, Descricao } from './componentes'
 import Detalhes from './detalhes/page'
 
 export default function NovaRota() {
@@ -7,6 +7,7 @@ export default function NovaRota() {
       <h1>Nova rota</h1>
       <Descricao />
       <Detalhes />
+      <Aviso mensagem="Esta mensagem veio de uma prop." />
     </>
   )
 }
