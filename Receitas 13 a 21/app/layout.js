@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 export const metadata = {
   title: 'Receitas de Programação Web',
   description: 'Exercícios de Next.js da disciplina DCT1109',
@@ -6,7 +8,17 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="pt-BR">
-      <body>{children}</body>
+      <body>
+        <nav aria-label="Menu principal">
+          <ul>
+            <li><Link href="/">Início</Link></li>
+            <li><Link href="/rota1">Primeira rota</Link></li>
+            <li><Link href="/rota2">Segunda rota</Link></li>
+            <li><Link href="/novarota">Nova rota</Link></li>
+          </ul>
+        </nav>
+        <main>{children}</main>
+      </body>
     </html>
   )
 }
