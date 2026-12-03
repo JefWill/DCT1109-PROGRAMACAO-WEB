@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { filmeDoCatalogo } from '../../../lib/catalogo'
 import { buscarFilmePorId, buscarFilmes } from '../../../lib/filmes'
@@ -18,11 +19,17 @@ export default async function Movie({ params }) {
   const { filme } = resultado
   if (!filme) notFound()
 
+  const poster = filme.Poster
+  const temPoster = poster?.startsWith('https://m.media-amazon.com/images/') && !poster.includes('?')
+
   return (
     <article>
       <h1>{filme.Title} ({filme.Year})</h1>
       <p>Direção: {filme.Director}</p>
       <p>{filme.Plot}</p>
+      {temPoster
+        ? <Image src={poster} alt={'Pôster de ' + filme.Title} width={200} height={300} />
+        : <p>Sem pôster disponível.</p>}
     </article>
   )
 }
