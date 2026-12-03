@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import MovieTable from './MovieTable'
 
-export default function SearchClient({ titulo, endpoint }) {
+export default function SearchClient({ titulo, endpoint, pesquisar, comAno = false }) {
   const [resultado, setResultado] = useState(null)
   const [pesquisando, setPesquisando] = useState(false)
 
@@ -18,9 +18,13 @@ export default function SearchClient({ titulo, endpoint }) {
 
     setPesquisando(true)
     try {
-      const parametros = new URLSearchParams({ titleSearchKey: termo })
-      const resposta = await fetch(endpoint + '?' + parametros)
-      setResultado(await resposta.json())
+      if (pesquisar) {
+        setResultado(await pesquisar(dados))
+      } else {
+        const parametros = new URLSearchParams({ titleSearchKey: termo })
+        const resposta = await fetch(endpoint + '?' + parametros)
+        setResultado(await resposta.json())
+      }
     } catch {
       setResultado({ erro: 'Não foi possível concluir a pesquisa.' })
     } finally {
@@ -36,6 +40,12 @@ export default function SearchClient({ titulo, endpoint }) {
           Título
           <input name="titleSearchKey" type="search" required />
         </label>
+        {comAno && (
+          <label>
+            Ano
+            <input name="year" inputMode="numeric" pattern="[0-9]{4}" />
+          </label>
+        )}
         <button type="submit" disabled={pesquisando}>
           {pesquisando ? 'Pesquisando…' : 'Pesquisar'}
         </button>
