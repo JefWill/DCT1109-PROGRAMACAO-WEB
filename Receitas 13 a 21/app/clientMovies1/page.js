@@ -33,14 +33,13 @@ const MovieForm = memo(function MovieForm({ pesquisar }) {
         />
       </label>
       <label>
-        Chave de teste da OMDb
+        Chave de teste da OMDb (opcional)
         <input
           name="chave"
           type="password"
           autoComplete="off"
           value={chave}
           onChange={(evento) => setChave(evento.target.value)}
-          required
         />
       </label>
       <BotaoPesquisar />
@@ -57,12 +56,25 @@ export default function Home() {
       setResultado({ erro: 'Informe o título do filme.' })
       return
     }
-    setResultado(await buscarNaOmdb(chave, { s: titulo }))
+    if (chave) {
+      setResultado(await buscarNaOmdb(chave, { s: titulo }))
+      return
+    }
+
+    try {
+      const parametros = new URLSearchParams({ titleSearchKey: titulo })
+      const resposta = await fetch('/api/catalogo?' + parametros)
+      if (!resposta.ok) throw new Error()
+      setResultado({ ...await resposta.json(), demonstracao: true })
+    } catch {
+      setResultado({ erro: 'Não foi possível consultar o catálogo de demonstração.' })
+    }
   }, [])
 
   return (
     <>
       <h1>Pesquisa de filmes no navegador</h1>
+      <p>Informe uma chave de teste para consultar a OMDb diretamente pelo navegador. Com o campo vazio, a busca usa o catálogo de demonstração.</p>
       <MovieForm pesquisar={pesquisar} />
       <MovieTable resultado={resultado} />
     </>

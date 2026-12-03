@@ -13,10 +13,9 @@ export default async function Movie({ params }) {
   const { id } = await params
   if (!/^tt\d+$/.test(id)) notFound()
 
-  const local = filmeDoCatalogo(id)
-  const resultado = local ? { filme: local } : await buscarFilmePorId(id)
-  if (resultado.erro) return <p role="alert">{resultado.erro}</p>
-  const { filme } = resultado
+  const resultado = await buscarFilmePorId(id)
+  const filme = resultado.filme ?? filmeDoCatalogo(id)
+  if (!filme && resultado.erro) return <p role="alert">{resultado.erro}</p>
   if (!filme) notFound()
 
   const poster = filme.Poster
