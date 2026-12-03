@@ -1,17 +1,27 @@
 'use client'
 
-import { useState } from 'react'
+import { memo, useCallback, useState } from 'react'
+import { useFormStatus } from 'react-dom'
 import MovieTable from '../components/MovieTable'
 import { buscarNaOmdb } from '../../lib/omdb'
 
-function MovieForm({ pesquisar, pesquisando }) {
-  const [titulo, setTitulo] = useState('')
+function BotaoPesquisar() {
+  const { pending } = useFormStatus()
 
   return (
-    <form className="movie-form" onSubmit={(evento) => {
-      evento.preventDefault()
-      pesquisar(evento.currentTarget)
-    }}>
+    <button type="submit" disabled={pending}>
+      {pending ? 'Pesquisando…' : 'Pesquisar'}
+    </button>
+  )
+}
+
+// A lista muda em Home; o formulário recebe sempre a mesma função de envio.
+const MovieForm = memo(function MovieForm({ pesquisar }) {
+  const [titulo, setTitulo] = useState('')
+  const [chave, setChave] = useState('')
+
+  return (
+    <form className="movie-form" action={pesquisar}>
       <label>
         Título
         <input
@@ -24,33 +34,36 @@ function MovieForm({ pesquisar, pesquisando }) {
       </label>
       <label>
         Chave de teste da OMDb
-        <input name="chave" type="password" autoComplete="off" required />
+        <input
+          name="chave"
+          type="password"
+          autoComplete="off"
+          value={chave}
+          onChange={(evento) => setChave(evento.target.value)}
+          required
+        />
       </label>
-      <button type="submit" disabled={pesquisando}>
-        {pesquisando ? 'Pesquisando…' : 'Pesquisar'}
-      </button>
+      <BotaoPesquisar />
     </form>
   )
-}
+})
 
 export default function Home() {
   const [resultado, setResultado] = useState(null)
-  const [pesquisando, setPesquisando] = useState(false)
-
-  async function pesquisar(formulario) {
-    const dados = new FormData(formulario)
+  const pesquisar = useCallback(async (dados) => {
     const chave = dados.get('chave').trim()
     const titulo = dados.get('titulo').trim()
-    setPesquisando(true)
-    const resposta = await buscarNaOmdb(chave, { s: titulo })
-    setResultado(resposta)
-    setPesquisando(false)
-  }
+    if (!titulo) {
+      setResultado({ erro: 'Informe o título do filme.' })
+      return
+    }
+    setResultado(await buscarNaOmdb(chave, { s: titulo }))
+  }, [])
 
   return (
     <>
       <h1>Pesquisa de filmes no navegador</h1>
-      <MovieForm pesquisar={pesquisar} pesquisando={pesquisando} />
+      <MovieForm pesquisar={pesquisar} />
       <MovieTable resultado={resultado} />
     </>
   )
