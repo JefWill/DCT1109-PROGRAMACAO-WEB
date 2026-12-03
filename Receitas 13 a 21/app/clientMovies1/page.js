@@ -5,11 +5,19 @@ import MovieTable from '../components/MovieTable'
 import { buscarNaOmdb } from '../../lib/omdb'
 
 function MovieForm({ pesquisar }) {
+  const [titulo, setTitulo] = useState('')
+
   return (
     <form className="movie-form" onSubmit={(evento) => evento.preventDefault()}>
       <label>
         Título
-        <input name="titulo" type="search" required />
+        <input
+          name="titulo"
+          type="search"
+          value={titulo}
+          onChange={(evento) => setTitulo(evento.target.value)}
+          required
+        />
       </label>
       <label>
         Chave de teste da OMDb
@@ -31,7 +39,6 @@ export default function Home() {
     const chave = dados.get('chave').trim()
     const titulo = dados.get('titulo').trim()
     setResultado(await buscarNaOmdb(chave, { s: titulo }))
-    formulario.elements.titulo.value = ''
   }
 
   return (
