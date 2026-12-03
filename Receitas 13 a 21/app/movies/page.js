@@ -1,4 +1,5 @@
 import MovieTable from '../components/MovieTable'
+import SearchForm from './SearchForm'
 import { buscarFilmes } from '../../lib/filmes'
 
 export default async function Movies({ searchParams }) {
@@ -8,6 +9,7 @@ export default async function Movies({ searchParams }) {
   return (
     <>
       <h1>Pesquisa de filmes no servidor</h1>
+      <SearchForm />
       <MovieTable resultado={resultado} />
     </>
   )
