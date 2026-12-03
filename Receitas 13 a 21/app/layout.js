@@ -19,6 +19,7 @@ export default function RootLayout({ children }) {
             <li><Link href="/movies">Busca no servidor</Link></li>
             <li><Link href="/clientMovies1">Busca no navegador</Link></li>
             <li><Link href="/clientMovies2">Busca pela API</Link></li>
+            <li><Link href="/busca-catalogo">Catálogo local</Link></li>
           </ul>
         </nav>
         <main>{children}</main>
