@@ -16,6 +16,7 @@ export default function RootLayout({ children }) {
             <li><Link href="/rota2">Segunda rota</Link></li>
             <li><Link href="/novarota">Nova rota</Link></li>
             <li><Link href="/movies">Busca no servidor</Link></li>
+            <li><Link href="/clientMovies1">Busca no navegador</Link></li>
           </ul>
         </nav>
         <main>{children}</main>
