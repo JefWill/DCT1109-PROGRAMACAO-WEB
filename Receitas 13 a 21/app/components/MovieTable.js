@@ -10,6 +10,7 @@ export default function MovieTable({ resultado }) {
         <tr>
           <th scope="col">Título</th>
           <th scope="col">Ano</th>
+          <th scope="col">Pôster</th>
         </tr>
       </thead>
       <tbody>
@@ -17,6 +18,11 @@ export default function MovieTable({ resultado }) {
           <tr key={filme.imdbID}>
             <td>{filme.Title}</td>
             <td>{filme.Year}</td>
+            <td>
+              {filme.Poster?.startsWith('https://')
+                ? <img src={filme.Poster} alt={'Pôster de ' + filme.Title} width="60" loading="lazy" />
+                : 'Sem pôster'}
+            </td>
           </tr>
         ))}
       </tbody>
