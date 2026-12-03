@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 export default function MovieTable({ resultado }) {
   if (!resultado) return null
   if (resultado.erro) return <p role="alert">{resultado.erro}</p>
@@ -16,7 +18,7 @@ export default function MovieTable({ resultado }) {
       <tbody>
         {resultado.filmes.map((filme) => (
           <tr key={filme.imdbID}>
-            <td>{filme.Title}</td>
+            <td><Link href={`/movie/${filme.imdbID}`}>{filme.Title}</Link></td>
             <td>{filme.Year}</td>
             <td>
               {filme.Poster?.startsWith('https://')
